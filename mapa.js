@@ -28,7 +28,7 @@ ob('mesa',17,21,2,1); ob('cadeira',17,22); ob('mesa',25,21,3,1); ob('cadeira',26
 ob('vaso',1,1); ob('pia',5,1); ob('pia',7,1); ob('vaso',12,1);
 // cozinha
 ob('mesacozinha',4,8,5,1); for(const x of [5,6,7]) ob('cadeira',x,5);
-ob('pia',1,8,1,2); ob('fogao',1,10); ob('geladeira',2,11); ob('geladeira',3,11); ob('armario',4,11); ob('estante',9,11,3,1);
+ob('pia',1,8,1,2); ob('fogao',1,10); ob('cafeteira',1,7); ob('geladeira',2,11); ob('geladeira',3,11); ob('armario',4,11); ob('estante',9,11,3,1);
 // arquivo
 ob('estante',1,14,1,9); ob('estante',12,14,1,9); ob('estante',1,13,3,1); ob('estante',9,13,3,1);
 ob('arquivo',3,15,1,6); ob('mesa',7,15,2,6);

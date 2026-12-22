@@ -24,6 +24,14 @@ wss.on('connection',ws=>{
     }
     if(m.t==='ir'&&Number.isInteger(m.x)&&Number.isInteger(m.y)&&(M.livre(m.x,m.y)||(M.assento(m.x,m.y)&&![...gente.values()].some(o=>o!==p&&o.x===m.x&&o.y===m.y)))){p.x=m.x;p.y=m.y;todos({t:'ir',id:p.id,x:p.x,y:p.y})}
     if(m.t==='emo'&&['👋','😂','❤️','☕','👍','💃'].includes(m.e))todos({t:'emo',id:p.id,e:m.e});
+    if(m.t==='acao'&&['toca','bolinha','cafe'].includes(m.a)){
+      const o=[...gente.values()].find(o=>o.id===m.alvo&&o!==p),agora=Date.now();
+      if(o&&agora-(p.ultima||0)>1000&&(m.a!=='cafe'||p.copo)&&(m.a!=='toca'||Math.hypot(o.x-p.x,o.y-p.y)<=2)){p.ultima=agora;
+        if(m.a==='cafe'){p.copo=false;o.copo=true}
+        todos({t:'acao',id:p.id,alvo:o.id,a:m.a})}
+    }
+    if(m.t==='cafe'&&Math.hypot(p.x-1,p.y-7)<=2){p.copo=true;todos({t:'copo',id:p.id})}
+    if(m.t==='digitando')todos({t:'digitando',id:p.id});
     if(m.t==='fala')todos({t:'fala',id:p.id,texto:String(m.texto).slice(0,80)});
   });
   ws.on('close',()=>{const p=gente.get(ws);if(p){gente.delete(ws);todos({t:'saiu',id:p.id})}});
