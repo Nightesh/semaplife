@@ -34,6 +34,7 @@ ob('estante',1,14,1,9); ob('estante',12,14,1,9); ob('estante',1,13,3,1); ob('est
 ob('arquivo',3,15,1,6); ob('mesa',7,15,2,6);
 // frente
 ob('moto',25,26,2,1); ob('arvore',28,26); ob('cachorro',10,26);
-const M={W,H,chao,objs,livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
+const assentos=new Set();for(const o of objs)if(o.t==='cadeira'||o.t==='banco')for(let i=0;i<o.w;i++)assentos.add((o.x+i)+','+o.y);
+const M={W,H,chao,objs,assento:(x,y)=>assentos.has(x+','+y),livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
 if(typeof module!=='undefined')module.exports=M;else g.MAPA=M;
 })(this);
