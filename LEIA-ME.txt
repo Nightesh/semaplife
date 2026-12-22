@@ -1,0 +1,15 @@
+SEMAP Hotel - primeira versão
+
+Testar num computador (precisa do Node.js instalado):
+  1. Abra o terminal nesta pasta
+  2. npm install
+  3. npm start
+  4. Abra http://localhost:3000
+
+Colocar online (ex.: Render, plano grátis):
+  1. Suba esta pasta para um repositório no GitHub
+  2. No Render: New > Web Service > escolha o repositório
+  3. Build command: npm install     Start command: npm start
+  4. Em Environment, crie a variável SENHA (assim só o setor entra)
+
+Jogar: clique no chão para andar e escreva embaixo para falar. Máximo de 4 pessoas.
