@@ -21,7 +21,7 @@ parede(16,24,3,1); parede(21,24,9,1);
 for(const y of [4,7,10,13]) for(const x of [18,20,25,27]){ob('mesa',x,y,2,1);ob('cadeira',x,y+1)}
 ob('estante',17,3,1,2); ob('estante',17,11,1,2); ob('estante',28,2,1,2); ob('estante',28,15,1,2);
 ob('arquivo',18,1,4,1); ob('tv',22,1); ob('noel',23,1); ob('arvore',24,1); ob('arquivo',25,1,4,1);
-ob('banco',21,2,4,1); ob('arvore',28,17);
+ob('banco',21,2,4,1); ob('impressora',23,15); ob('arvore',28,17);
 // recepção e sala do chefe
 ob('mesa',17,21,2,1); ob('cadeira',17,22); ob('mesa',25,21,3,1); ob('cadeira',26,22); ob('armario',28,19,1,2);
 // banheiros
@@ -33,8 +33,15 @@ ob('pia',1,8,1,2); ob('fogao',1,10); ob('cafeteira',1,7); ob('geladeira',2,11); 
 ob('estante',1,14,1,9); ob('estante',12,14,1,9); ob('estante',1,13,3,1); ob('estante',9,13,3,1);
 ob('arquivo',3,15,1,6); ob('mesa',7,15,2,6);
 // frente
-ob('moto',25,26,2,1); ob('arvore',28,26); ob('cachorro',10,26);
+ob('moto',25,26,2,1); ob('arvore',28,26);
 const assentos=new Set();for(const o of objs)if(o.t==='cadeira'||o.t==='banco')for(let i=0;i<o.w;i++)assentos.add((o.x+i)+','+o.y);
-const M={W,H,chao,objs,assento:(x,y)=>assentos.has(x+','+y),livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
+const opcoes={ // primeira opção = padrão
+ cabelo:['curto','longo','cacheado','black','rabo','tranca','coque','topete','careca'],
+ roupa:['camiseta','social','vestido','saia'], rosto:['nada','oculos','barba','bigode','oculos e barba'],
+ chapeu:['nada','gorro','bone','fone','capacete'], extra:['nada','cracha','mochila'],
+ mao:['nada','garrafa','pasta','guarda-chuva'], pet:['nenhum','gato','cachorrinho','passarinho'],
+ titulo:['nenhum','Rei do café','Dono da impressora','Fã do arquivo','Sextou','Em reunião','Chefia']};
+const cores={cor:'#d96a7c',calca:'#33415c',pele:'#d9a577',tinta:'#2a1c14'};
+const M={W,H,chao,objs,opcoes,cores,assento:(x,y)=>assentos.has(x+','+y),livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
 if(typeof module!=='undefined')module.exports=M;else g.MAPA=M;
 })(this);
