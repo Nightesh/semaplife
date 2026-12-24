@@ -159,7 +159,7 @@ function quadro(t){
     if(t<p.digitaAte&&!(p.fala&&t<p.ate))rotulo('•••',x,y-18,'#fff','#555');
     if(p.emo&&t<p.emoAte){g.font='20px sans-serif';g.fillText(p.emo,x+22,y-4-Math.sin(t/150)*3)}}
   extraHud(t);
-  if(eu){const[x,y]=iso(cao.vx+.5,cao.vy+.5,34);rotulo(t<cao.sonoAte?'Caramelo 💤':t<cao.amorAte?'Caramelo ❤️':'Caramelo',x,y,'rgba(0,0,0,.45)','#fff')}
+  if(eu){const[x,y]=iso(cao.vx+.5,cao.vy+.5,34);rotulo(t<cao.sonoAte?'Marylu 💤':t<cao.amorAte?'Marylu ❤️':'Marylu',x,y,'rgba(0,0,0,.45)','#fff')}
   $('alerta').style.display=travada&&eu?'block':'none';
   if(!eu||$('entrar').style.display!=='none')previa();
   // nome do cômodo onde você está, fixo no alto da tela
@@ -245,7 +245,7 @@ $('entrar').onsubmit=e=>{e.preventDefault();guarda();
     if(m.t==='oi'){travada=m.travada;Object.assign(cao,{vx:m.cao.x,vy:m.cao.y,rota:[]})}
     if(m.t==='cao')cao.rota=caminho([Math.round(cao.vx),Math.round(cao.vy)],[m.x,m.y]);
     if(m.t==='soneca')cao.sonoAte=performance.now()+4000;
-    if(m.t==='carinho'&&p){cao.amorAte=performance.now()+3000;cao.sonoAte=0;aviso(p.nome+' fez carinho no Caramelo 🐶')}
+    if(m.t==='carinho'&&p){cao.amorAte=performance.now()+3000;cao.sonoAte=0;aviso(p.nome+' fez carinho em Marylu 🐶')}
     if(m.t==='impressora'){const antes=travada;travada=m.travada;if(!antes&&travada)aviso('🖨️ A impressora travou!');else if(p)aviso(travada?p.nome+' deu um tapa na impressora (faltam '+travada+')':p.nome+' consertou a impressora! 👏')}
     if(m.t==='visual'&&p){Object.assign(p,m.v);p.bicho=null}
     if(m.t==='digitando'&&p)p.digitaAte=performance.now()+2000;

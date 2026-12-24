@@ -12,7 +12,7 @@ Colocar online (ex.: Render, plano grátis):
   3. Build command: npm install     Start command: npm start
   4. Em Environment, crie a variável SENHA (assim só o setor entra)
 
-Jogar: clique no chão para andar e escreva embaixo para falar. Máximo de 4 pessoas.
+Jogar: clique no chão para andar e escreva embaixo para falar. Máximo de 12 pessoas (para mudar, crie a variável MAX no Render).
 
 Objetos (clique neles): rádio e geladeira na cozinha, fogão (bolo), TV do salão (jogo da velha),
 quadro branco na parede do salão, mesas do salão (escolher a sua), porta do chefe, poça, impressora e cachorro.
