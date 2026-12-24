@@ -149,12 +149,16 @@ function quadro(t){
   for(const p of Object.values(gente)){if(!p.pet||p.pet==='nenhum')continue;const b=p.bicho||(p.bicho={x:p.vx,y:p.vy});
     const d=Math.hypot(p.vx-b.x,p.vy-b.y),andando=d>.9;if(andando){const f=Math.min(1,dt*4*(d-.8)/d);b.x+=(p.vx-b.x)*f;b.y+=(p.vy-b.y)*f}
     lista.push({k:b.x+b.y+.04,f:()=>bicho(p.pet,b.x,b.y,andando)})}
+  extraLista(lista);
   lista.sort((a,b)=>a.k-b.k).forEach(i=>i.f());
+  extraCena(dt);
   noite();
   for(const p of Object.values(gente)){const tit=p.titulo&&p.titulo!=='nenhum',[x,y]=iso(p.vx+.5,p.vy+.5,tit?70:58);rotulo(p.nome,x,y,'#1d2733','#fff');if(tit)rotulo(p.titulo,x,y+15,'#ffd84d','#222');
+    if(p.status)rotulo(p.status,x,y+(tit?30:15),'#dbe7ff','#123');
     if(p.fala&&t<p.ate)rotulo(p.fala,x,y-18,'#fff','#000');
     if(t<p.digitaAte&&!(p.fala&&t<p.ate))rotulo('•••',x,y-18,'#fff','#555');
     if(p.emo&&t<p.emoAte){g.font='20px sans-serif';g.fillText(p.emo,x+22,y-4-Math.sin(t/150)*3)}}
+  extraHud(t);
   if(eu){const[x,y]=iso(cao.vx+.5,cao.vy+.5,34);rotulo(t<cao.sonoAte?'Caramelo 💤':t<cao.amorAte?'Caramelo ❤️':'Caramelo',x,y,'rgba(0,0,0,.45)','#fff')}
   $('alerta').style.display=travada&&eu?'block':'none';
   if(!eu||$('entrar').style.display!=='none')previa();
@@ -167,7 +171,7 @@ function quadro(t){
     const[x,y]=iso(a.vx+(d.vx-a.vx)*f+.5,a.vy+(d.vy-a.vy)*f+.5,28+Math.sin(f*Math.PI)*45);
     g.fillStyle='#fff';g.strokeStyle='#999';g.beginPath();g.arc(x,y,4,0,7);g.fill();g.stroke()}
   requestAnimationFrame(quadro)}
-requestAnimationFrame(quadro);
+
 const bolas=[];let zoom=1;
 c.onwheel=e=>zoom=Math.min(1.8,Math.max(.5,zoom*(e.deltaY<0?1.1:.9)));
 const manda=m=>ws.send(JSON.stringify(m));
@@ -182,6 +186,7 @@ c.onpointerdown=e=>{if(!eu)return;const x=(e.clientX-c.width/2)/Z+cam.x,y=(e.cli
   // 1) em um colega: abre o menu
   const outro=Object.values(gente).find(p=>p.id!==eu&&acerta(p.vx,p.vy,44));
   if(outro)return menu(outro,e.clientX,e.clientY);
+  if(extraClique(acerta,x,y,e))return;
   if(acerta(cao.vx,cao.vy,24)){tarefa='carinho';const e=vizinho(Math.round(cao.vx),Math.round(cao.vy));return e&&manda({t:'ir',x:e[0],y:e[1]})}
   if(acerta(23,15,28)){tarefa='tapa';if(Math.round(eup().vx)===22&&Math.round(eup().vy)===15)return;return manda({t:'ir',x:22,y:15})}
   tarefa='';
@@ -197,6 +202,7 @@ function menu(o,px,py){const m=$('menu');m.innerHTML='<b></b>';m.firstChild.text
     if(a==='cafe'&&!eup.copo)continue;
     const b=document.createElement('button');b.textContent=txt;m.append(b);
     b.onclick=()=>{m.style.display='none';if(a==='toca'&&Math.hypot(o.x-eup.x,o.y-eup.y)>2){aviso('Chegue mais perto de '+o.nome);return}manda({t:'acao',a,alvo:o.id})}}
+  menuExtra(m,o);
   m.style.display='flex';m.style.left=Math.min(px,innerWidth-190)+'px';m.style.top=Math.min(py,innerHeight-160)+'px'}
 function aviso(txt){const l=document.createElement('div');l.textContent=txt;$('log').append(l);if($('log').children.length>8)$('log').firstChild.remove()}
 const $=i=>document.getElementById(i),novo=p=>gente[p.id]={...p,vx:p.x,vy:p.y,rota:[]};
@@ -227,9 +233,10 @@ function noite(){const h=new Date().getHours()+new Date().getMinutes()/60;
 $('entrar').onsubmit=e=>{e.preventDefault();guarda();
   if(eu){manda({t:'visual',...meuVisual()});$('entrar').style.display='none';return}
   ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
-  ws.onopen=()=>ws.send(JSON.stringify({t:'entrar',nome:$('nome').value,...meuVisual(),senha:$('senha').value}));
+  ws.onopen=()=>ws.send(JSON.stringify({t:'entrar',nome:$('nome').value,...meuVisual(),mesa:minhaMesa,senha:$('senha').value}));
   ws.onmessage=ev=>{const m=JSON.parse(ev.data),p=gente[m.id];
     if(m.t==='erro')$('erro').textContent=m.erro;
+    extraMsg(m,p);
     if(m.t==='oi'){eu=m.id;m.gente.forEach(novo);$('entrar').style.display='none';$('chat').style.display='flex';$('topo').style.display='flex';$('nome').disabled=true;$('senha').style.display='none';$('ok').textContent='Salvar visual'}
     if(m.t==='chegou'&&m.p.id!==eu)novo(m.p);
     if(m.t==='saiu')delete gente[m.id];
@@ -253,4 +260,4 @@ for(const e of ['👋','😂','❤️','☕','👍','💃']){const b=document.cr
 let ultimoDig=0;$('texto').oninput=()=>{if(performance.now()-ultimoDig>1500){ultimoDig=performance.now();manda({t:'digitando'})}};
 setInterval(()=>{const p=gente[eu];if(pegar&&p&&!p.rota.length&&p.vx===2&&p.vy===7){pegar=false;manda({t:'cafe'})}},300);
 $('chat').onsubmit=e=>{e.preventDefault();const v=$('texto').value.trim();if(v)ws.send(JSON.stringify({t:'fala',texto:v}));$('texto').value=''};
-</script></html>
+</script><script src="extras.js"></script></html>

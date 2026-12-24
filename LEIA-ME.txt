@@ -13,3 +13,7 @@ Colocar online (ex.: Render, plano grátis):
   4. Em Environment, crie a variável SENHA (assim só o setor entra)
 
 Jogar: clique no chão para andar e escreva embaixo para falar. Máximo de 4 pessoas.
+
+Objetos (clique neles): rádio e geladeira na cozinha, fogão (bolo), TV do salão (jogo da velha),
+quadro branco na parede do salão, mesas do salão (escolher a sua), porta do chefe, poça, impressora e cachorro.
+Arquivos para enviar ao GitHub: server.js, mapa.js, index.html, extras.js, package.json, LEIA-ME.txt

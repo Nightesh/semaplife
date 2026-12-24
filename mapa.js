@@ -21,7 +21,7 @@ parede(16,24,3,1); parede(21,24,9,1);
 for(const y of [4,7,10,13]) for(const x of [18,20,25,27]){ob('mesa',x,y,2,1);ob('cadeira',x,y+1)}
 ob('estante',17,3,1,2); ob('estante',17,11,1,2); ob('estante',28,2,1,2); ob('estante',28,15,1,2);
 ob('arquivo',18,1,4,1); ob('tv',22,1); ob('noel',23,1); ob('arvore',24,1); ob('arquivo',25,1,4,1);
-ob('banco',21,2,4,1); ob('impressora',23,15); ob('arvore',28,17);
+ob('banco',21,2,4,1); ob('impressora',23,15); ob('quadro',17,7,1,2); ob('radio',1,5); ob('arvore',28,17);
 // recepção e sala do chefe
 ob('mesa',17,21,2,1); ob('cadeira',17,22); ob('mesa',25,21,3,1); ob('cadeira',26,22); ob('armario',28,19,1,2);
 // banheiros
@@ -42,6 +42,7 @@ const opcoes={ // primeira opção = padrão
  mao:['nada','garrafa','pasta','guarda-chuva'], pet:['nenhum','gato','cachorrinho','passarinho'],
  titulo:['nenhum','Rei do café','Dono da impressora','Fã do arquivo','Sextou','Em reunião','Chefia']};
 const cores={cor:'#d96a7c',calca:'#33415c',pele:'#d9a577',tinta:'#2a1c14'};
-const M={W,H,chao,objs,opcoes,cores,assento:(x,y)=>assentos.has(x+','+y),livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
+const porta=f=>f?bloq.add('23,21'):bloq.delete('23,21');
+const M={porta,W,H,chao,objs,opcoes,cores,assento:(x,y)=>assentos.has(x+','+y),livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
 if(typeof module!=='undefined')module.exports=M;else g.MAPA=M;
 })(this);
