@@ -1,19 +1,36 @@
-SEMAP Hotel - primeira versão
+SEMAP Hotel - versão 8
 
-Testar num computador (precisa do Node.js instalado):
+TESTAR NO COMPUTADOR (precisa do Node.js)
   1. Abra o terminal nesta pasta
   2. npm install
   3. npm start
   4. Abra http://localhost:3000
 
-Colocar online (ex.: Render, plano grátis):
-  1. Suba todos os arquivos (soltos, sem pasta) para um repositório privado no GitHub
-  2. No Render: New > Web Service > escolha o repositório
-  3. Build command: npm install     Start command: npm start
-  4. Em Environment, crie a variável SENHA (assim só o setor entra)
+ATUALIZAR O QUE JÁ ESTÁ NO RENDER
+  1. No GitHub, envie TODOS os arquivos desta pasta (soltos), substituindo os antigos
+  2. O Render publica sozinho. Se não publicar: Manual Deploy > Deploy latest commit
+  Arquivos novos nesta versão: jogo.js, cenario.js, missoes.js, estilo.css
 
-Jogar: clique no chão para andar e escreva embaixo para falar. Máximo de 12 pessoas (para mudar, crie a variável MAX no Render).
+VARIÁVEIS NO RENDER (Environment)
+  SENHA    senha da sala. Use uma longa. Sem ela, qualquer pessoa entra
+  MAX      máximo de pessoas (padrão 12)
+  SEGREDO  opcional, texto longo qualquer. Protege os pontos. Se faltar, usa a SENHA.
+           Mudar este valor zera os pontos de todo mundo
 
-Objetos (clique neles): rádio e geladeira na cozinha, fogão (bolo), TV do salão (jogo da velha),
-quadro branco na parede do salão, mesas do salão (escolher a sua), porta do chefe, poça, impressora e cachorro.
-Arquivos para enviar ao GitHub: server.js, mapa.js, index.html, extras.js, package.json, LEIA-ME.txt
+COMO JOGAR
+  Andar: clique no chão, setas ou WASD. Arraste para olhar em volta. Roda do mouse ou pinça: zoom
+  Falar: Enter. Colega: clique nele para o menu
+  Missão: pegue o documento e entregue no prazo (15 pontos; atrasado, 10)
+  Processos: 45 segundos conferindo na mesa (até 40 pontos)
+  Ventania: a cada poucos minutos os papéis voam pelo salão (3 cada, +10 para quem juntar mais)
+  Impressora travada e poça: 5 pontos. Bolo: 3 pontos
+  Itens por nível: chapéu de palha (2), capivara (3), arara (4), coroa (6)
+  Objetos: rádio, geladeira, fogão, cafeteira, TV (jogo da velha), quadro, mesas, porta do chefe, cachorro
+
+PONTOS
+  Ficam no navegador de cada pessoa. Limpar os dados do navegador ou trocar de aparelho começa do zero.
+  O ranking mostra quem entrou desde a última vez que o servidor ligou.
+
+ONDE MEXER
+  mapa.js (móveis, níveis, itens)  server.js (regras e pontos)  jogo.js (motor e bonecos)
+  extras.js (objetos e sons)  cenario.js (rua e plantas)  missoes.js (missões e minijogo)  estilo.css (telas)

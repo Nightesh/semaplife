@@ -38,11 +38,22 @@ const assentos=new Set();for(const o of objs)if(o.t==='cadeira'||o.t==='banco')f
 const opcoes={ // primeira opção = padrão
  cabelo:['curto','longo','cacheado','black','rabo','tranca','coque','topete','careca'],
  roupa:['camiseta','social','vestido','saia'], rosto:['nada','oculos','barba','bigode','oculos e barba'],
- chapeu:['nada','gorro','bone','fone','capacete'], extra:['nada','cracha','mochila'],
- mao:['nada','garrafa','pasta','guarda-chuva'], pet:['nenhum','gato','cachorrinho','passarinho'],
+ chapeu:['nada','gorro','bone','fone','capacete','palha','coroa'], extra:['nada','cracha','mochila'],
+ mao:['nada','garrafa','pasta','guarda-chuva'], pet:['nenhum','gato','cachorrinho','passarinho','capivara','arara'],
  titulo:['nenhum','Rei do café','Dono da impressora','Fã do arquivo','Sextou','Em reunião','Chefia']};
 const cores={cor:'#d96a7c',calca:'#33415c',pele:'#d9a577',tinta:'#2a1c14'};
 const porta=f=>f?bloq.add('23,21'):bloq.delete('23,21');
-const M={porta,W,H,chao,objs,opcoes,cores,assento:(x,y)=>assentos.has(x+','+y),livre:(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y)};
+// itens que só liberam a partir de um nível
+const trava={chapeu:{palha:2,coroa:6},pet:{capivara:3,arara:4}};
+// cargos do jogo: [nome, pontos necessários]
+const niveis=[['Estagiário',0],['Auxiliar',60],['Assistente',160],['Técnico',320],['Analista',560],['Coordenador',900],['Diretor',1400],['Lenda da SEMAP',2200]];
+const nivel=pts=>{let n=1;niveis.forEach((v,i)=>{if(pts>=v[1])n=i+1});return n};
+const livre=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!bloq.has(x+','+y);
+// caminho mais curto desviando dos móveis; null quando não dá para chegar
+function caminho(a,b){const k=p=>p[0]+','+p[1],fim=k(b),de={[k(a)]:null},fila=[a];
+  for(let i=0;i<fila.length;i++){const p=fila[i];if(k(p)===fim){const r=[];for(let q=p;de[k(q)];q=de[k(q)])r.unshift(q);return r}
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[p[0]+dx,p[1]+dy],c=k(n);if(!(c in de)&&(livre(...n)||(c===fim&&assentos.has(c)))){de[c]=p;fila.push(n)}}}
+  return null}
+const M={porta,trava,niveis,nivel,caminho,livre,W,H,chao,objs,opcoes,cores,assento:(x,y)=>assentos.has(x+','+y)};
 if(typeof module!=='undefined')module.exports=M;else g.MAPA=M;
 })(this);
