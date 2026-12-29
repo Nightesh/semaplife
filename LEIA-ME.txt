@@ -1,36 +1,34 @@
-SEMAP Hotel - versão 8
+SEMAP Hotel - versão 9
 
-TESTAR NO COMPUTADOR (precisa do Node.js)
-  1. Abra o terminal nesta pasta
-  2. npm install
-  3. npm start
-  4. Abra http://localhost:3000
+TESTAR NO COMPUTADOR (precisa do Node.js 18 ou mais novo)
+  npm install      depois   npm start      e abra http://localhost:3000
 
-ATUALIZAR O QUE JÁ ESTÁ NO RENDER
+ATUALIZAR NO RENDER
   1. No GitHub, envie TODOS os arquivos desta pasta (soltos), substituindo os antigos
-  2. O Render publica sozinho. Se não publicar: Manual Deploy > Deploy latest commit
-  Arquivos novos nesta versão: jogo.js, cenario.js, missoes.js, estilo.css
+  2. No Render, em Environment, confira as variáveis abaixo
+  3. O Render publica sozinho. Se não publicar: Manual Deploy > Deploy latest commit
 
-VARIÁVEIS NO RENDER (Environment)
-  SENHA    senha da sala. Use uma longa. Sem ela, qualquer pessoa entra
-  MAX      máximo de pessoas (padrão 12)
-  SEGREDO  opcional, texto longo qualquer. Protege os pontos. Se faltar, usa a SENHA.
-           Mudar este valor zera os pontos de todo mundo
+VARIÁVEIS (nunca coloque estes valores no GitHub)
+  SENHA         senha da sala, para o setor
+  SEGREDO       texto longo e aleatório, só seu. Protege os pontos. Se mudar, quem não tem banco perde os pontos
+  ADMIN         senha de administrador, só sua e longa. No jogo: ajuda (?) > Sou administrador
+  DATABASE_URL  opcional. Endereço de um banco PostgreSQL. Com ele, os pontos valem em qualquer aparelho
+  MAX           máximo de pessoas (padrão 12)
 
-COMO JOGAR
-  Andar: clique no chão, setas ou WASD. Arraste para olhar em volta. Roda do mouse ou pinça: zoom
-  Falar: Enter. Colega: clique nele para o menu
-  Missão: pegue o documento e entregue no prazo (15 pontos; atrasado, 10)
-  Processos: 45 segundos conferindo na mesa (até 40 pontos)
-  Ventania: a cada poucos minutos os papéis voam pelo salão (3 cada, +10 para quem juntar mais)
-  Impressora travada e poça: 5 pontos. Bolo: 3 pontos
-  Itens por nível: chapéu de palha (2), capivara (3), arara (4), coroa (6)
-  Objetos: rádio, geladeira, fogão, cafeteira, TV (jogo da velha), quadro, mesas, porta do chefe, cachorro
-
-PONTOS
-  Ficam no navegador de cada pessoa. Limpar os dados do navegador ou trocar de aparelho começa do zero.
-  O ranking mostra quem entrou desde a última vez que o servidor ligou.
+CONTAS
+  Cada pessoa entra com nome e um PIN de 4 a 8 números. O primeiro a usar um nome vira o dono dele.
+  Sem banco, a conta fica guardada no navegador da pessoa e o ranking só mostra quem entrou desde que o servidor ligou.
+  Esqueceu o PIN (com banco): apague a linha da pessoa na tabela semap_contas. Isso zera os pontos dela.
 
 ONDE MEXER
-  mapa.js (móveis, níveis, itens)  server.js (regras e pontos)  jogo.js (motor e bonecos)
-  extras.js (objetos e sons)  cenario.js (rua e plantas)  missoes.js (missões e minijogo)  estilo.css (telas)
+  mapa.js      móveis, ruas, prédios, níveis, itens e preços da loja
+  server.js    regras, pontos, missões e eventos
+  jogo.js      motor, bonecos, controles e conexão
+  extras.js    objetos, sons, painéis e minimapa
+  cenario.js   desenho das ruas, prédios, plantas, carros e bola
+  missoes.js   missões, processos, loja, mapa, ajuda e administração
+  estilo.css   aparência das telas
+
+MAPA
+  Ruas e lugares baseados no OpenStreetMap, © colaboradores do OpenStreetMap (openstreetmap.org/copyright).
+  Mantenha esse crédito. As distâncias foram reduzidas e os prédios são desenhos livres.

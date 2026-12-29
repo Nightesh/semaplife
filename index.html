@@ -5,14 +5,14 @@
   <button id="ficha" title="Ver ranking"><span id="nivel">1</span><span class="dados"><b id="cargo">Estagiário</b><span class="barra"><i id="prog"></i></span><small id="pts">0 pontos</small></span></button>
   <div id="missao"></div>
 </div>
-<div id="topo"><button id="bRoupa" title="Mudar visual">👕</button><button id="bLuz" title="Luz: automática">🕒</button></div>
+<div id="topo"><button id="bRoupa" title="Mudar visual">👕</button><button id="bMapa" title="Mapa do bairro">🗺️</button><button id="bLoja" title="Lojinha">🛒</button><button id="bAjuda" title="Ajuda">❓</button><button id="bLuz" title="Luz: automática">🕒</button></div>
 <div id="alerta"></div><div id="log" aria-live="polite"></div><div id="menu"></div>
 <form id="entrar">
   <div class="faixa"></div>
   <header><h1>SEMAP Hotel</h1><p id="sub">Monte seu servidor e entre no setor.</p></header>
   <div class="corpo"><div class="palco"><canvas id="previa" width="320" height="400"></canvas><button type="button" id="sorteia">🎲 Sortear</button></div>
   <div class="lado"><div id="campoNome"></div><div id="abas" role="tablist"></div><div id="campos"></div></div></div>
-  <footer><input id="senha" type="password" placeholder="Senha da sala" autocomplete="current-password"><button id="ok">Entrar</button><span id="erro" role="alert"></span></footer>
+  <footer><input id="senha" type="password" placeholder="Senha da sala" autocomplete="current-password"><button type="button" id="cancela" style="display:none">Cancelar</button><button id="ok">Entrar</button><span id="erro" role="alert"></span></footer>
 </form>
 <form id="chat"><div id="emos"></div><button type="button" id="bEmo" title="Reações">😊</button><input id="texto" placeholder="Falar com a sala" maxlength="80" autocomplete="off"><button id="enviar">Enviar</button></form>
 <script src="mapa.js"></script><script src="jogo.js"></script><script src="extras.js"></script><script src="cenario.js"></script><script src="missoes.js"></script>
